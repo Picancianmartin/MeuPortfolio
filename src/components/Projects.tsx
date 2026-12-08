@@ -1,6 +1,9 @@
 import coachHome from "../assets/coach-home.png";
 import coachCatalogo from "../assets/coach-catalogo.png";
 import coachAdmin from "../assets/coach-admin.png";
+import cantinHome from "../assets/cantin-home.webp";
+import cantinCatalogo from "../assets/cantin-catalogo.webp";
+import cantinProduto from "../assets/cantin-produto.webp";
 
 import medflowCapa from "../assets/medflow-capa.webp";
 import placeholderImage from "../assets/placeholder.jpg";
@@ -149,6 +152,32 @@ const projects: ProjectCaseStudy[] = [
       thumbnails: [
         { label: "Catálogo de Produtos (Vitrine)", src: coachCatalogo },
         { label: "Painel Administrativo (Backoffice)", src: coachAdmin },
+      ],
+    },
+  },
+  {
+    id: "cantin",
+    type: "web",
+    title: "Cantin Alimentos e Utilidades",
+    subtitle: "Loja Virtual com Pedido pelo WhatsApp",
+    problem:
+      "A loja de Tietê/SP vendia por telefone e boca a boca, sem um catálogo na internet. Precisava vender para todo o Brasil sem pagar mensalidade de plataforma nem taxa por venda.",
+    solution:
+      "Loja virtual própria em que o cliente monta o carrinho, vê o frete pelo CEP e envia o pedido pronto pelo WhatsApp, sem cadastro. Cada pedido enviado também é registrado automaticamente em uma tabela do Notion via n8n.",
+    technologies:
+      "React 19, TypeScript, Vite, Tailwind CSS, Vercel Functions, Melhor Envio, n8n e Notion.",
+    features:
+      "Catálogo por departamento com busca e filtro por formato; Preço por quantidade para compras no atacado; Cotação de frete em tempo real pelo CEP; Pedido montado e enviado pelo WhatsApp; Central de dúvidas sobre frete, pagamento e devolução.",
+    impact:
+      "Colocou o catálogo da loja no ar, com o pedido chegando completo para a lojista conferir e confirmar, e sem taxa de plataforma sobre as vendas.",
+    links: {
+      demo: "https://www.cantinutilidadesealimentos.com.br",
+    },
+    images: {
+      main: { label: "Página Inicial da Loja", src: cantinHome },
+      thumbnails: [
+        { label: "Catálogo de Produtos", src: cantinCatalogo },
+        { label: "Página de Produto com Preço por Quantidade", src: cantinProduto },
       ],
     },
   },

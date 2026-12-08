@@ -16,8 +16,7 @@ import {
 import { FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 import { fill } from "three/src/extras/TextureUtils.js";
 import { c } from "node_modules/vite/dist/node/moduleRunnerTransport.d-DJ_mE5sf";
-import logoClaro from "../assets/logo-claro.svg";
-import logoEscuro from "../assets/logo-escuro.svg";
+import { AssinaturaRodape } from "./AssinaturaCodigo";
 import { BorderBeam } from "./ui/border-beam";
 import { TIMEOUT_ENVIO_MS, WEBHOOK_CONTATO } from "../data/webhooks";
 import { rastrear } from "../lib/rastreio";
@@ -601,23 +600,7 @@ export function Contact() {
               </span>
 
               {/* Assinatura discreta: link para contato */}
-              <a
-                href="#contact"
-                title="Site desenvolvido por Pietra Cancian Martin — fale comigo para o seu projeto"
-                aria-label="Site desenvolvido por Pietra Cancian Martin"
-                className="opacity-40 hover:opacity-100 transition-opacity duration-300"
-              >
-                <img
-                  src={logoClaro}
-                  alt="Assinatura Pietra Cancian Martin"
-                  className="h-5 w-auto dark:hidden"
-                />
-                <img
-                  src={logoEscuro}
-                  alt="Assinatura Pietra Cancian Martin"
-                  className="h-5 w-auto hidden dark:block"
-                />
-              </a>
+              <AssinaturaRodape href="#contact" />
 
               {/* Botão Voltar ao Topo */}
               <button

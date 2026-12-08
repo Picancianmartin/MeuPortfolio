@@ -1,12 +1,10 @@
 import { Github, Linkedin, Instagram } from "lucide-react";
-import { useTheme } from "../contexts/ThemeContext";
 import { motion } from "framer-motion";
 import { rastrear } from "../lib/rastreio";
 import { useNavigate } from "react-router-dom";
-import { AnimatedLogo } from "./AnimatedLogo";
+import { NomeCifrado } from "./AssinaturaCodigo";
 
 export function Hero() {
-  const { theme } = useTheme();
   const irPara = useNavigate();
 
   // Cada destino é uma página própria, então a hero navega em vez de rolar.
@@ -182,7 +180,7 @@ export function Hero() {
                 }}
               />
               <motion.div
-                className="relative w-full max-w-md drop-shadow-2xl"
+                className="relative drop-shadow-2xl"
                 animate={{ y: [0, -10, 0] }}
                 transition={{
                   duration: 4,
@@ -192,10 +190,7 @@ export function Hero() {
                 }}
                 whileHover={{ scale: 1.03 }}
               >
-                <AnimatedLogo
-                  theme={theme}
-                  className="w-full h-auto object-contain"
-                />
+                <NomeCifrado />
               </motion.div>
             </div>
           </div>
