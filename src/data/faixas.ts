@@ -135,6 +135,22 @@ export const PLANOS: Record<PlanoId, Plano> = {
   },
 };
 
+/**
+ * Fidelidade anual — espelho da seção 4.2 de ~/precificacao/tabela.md.
+ *
+ * Só o pagamento anual à vista é publicado no site.
+ */
+export const FIDELIDADE = {
+  /** Paga 10, usa 12. */
+  mesesPagos: 10,
+  mesesCobertos: 12,
+} as const;
+
+/** Quanto sai o ano pago à vista. */
+export function precoAnual(plano: PlanoId): number {
+  return PLANOS[plano].preco * FIDELIDADE.mesesPagos;
+}
+
 export interface Recurso {
   id: string;
   label: string;

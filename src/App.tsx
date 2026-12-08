@@ -11,6 +11,7 @@ import { ConviteOrcamento } from './components/ConviteOrcamento';
 import { Navigation } from './components/Navigation';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { Analytics } from '@vercel/analytics/react';
+import { capturarOrigem } from './lib/origem';
 
 // Páginas carregadas sob demanda: quem abre a home não baixa o código delas.
 const AIGallery = lazy(() => import('./components/AIGallery'));
@@ -132,6 +133,12 @@ useEffect(() => {
 
 // --- COMPONENTE PRINCIPAL APP ---
 export default function App() {
+  // Primeiro toque da sessão: precisa rodar antes de qualquer formulário ser
+  // enviado, e uma vez só. Ver src/lib/origem.ts.
+  useEffect(() => {
+    capturarOrigem();
+  }, []);
+
   return (
     <ThemeProvider>
       <Router>

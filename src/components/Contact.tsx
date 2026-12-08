@@ -20,6 +20,7 @@ import { AssinaturaRodape } from "./AssinaturaCodigo";
 import { BorderBeam } from "./ui/border-beam";
 import { TIMEOUT_ENVIO_MS, WEBHOOK_CONTATO } from "../data/webhooks";
 import { rastrear } from "../lib/rastreio";
+import { origemAtual, origemResumo } from "../lib/origem";
 
 type ToastType = "success" | "error";
 
@@ -107,11 +108,13 @@ export function Contact() {
           // Campo-armadilha: humano não vê, robô preenche. O n8n descarta.
           empresa: armadilha,
           origem: "portfolio/contato",
+          // De onde a pessoa veio antes de chegar no formulário.
+          ...origemAtual(),
         }),
         signal: AbortSignal.timeout(TIMEOUT_ENVIO_MS),
       });
       if (!resposta.ok) throw new Error(`webhook respondeu ${resposta.status}`);
-      rastrear("contato_enviou");
+      rastrear("contato_enviou", { origem: origemResumo() });
 
       showToast({
         type: "success",

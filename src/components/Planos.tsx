@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { PLANOS, type PlanoId } from "../data/faixas";
+import { FIDELIDADE, PLANOS, precoAnual, type PlanoId } from "../data/faixas";
 
 const ORDEM: PlanoId[] = ["P1", "P2", "P3"];
 
@@ -70,6 +70,14 @@ export function Planos({ destaque }: PlanosProps = {}) {
                 <span className="text-sm font-medium text-text-secondary">/mês</span>
               </p>
 
+              <p className="mt-1.5 text-sm text-text-secondary">
+                ou{" "}
+                <strong className="font-semibold text-text-primary tabular-nums">
+                  {brl(precoAnual(id))}
+                </strong>{" "}
+                no ano, à vista
+              </p>
+
               <p className="mt-3 text-sm leading-relaxed text-text-secondary">
                 {plano.paraQuem}
               </p>
@@ -92,9 +100,21 @@ export function Planos({ destaque }: PlanosProps = {}) {
         })}
       </div>
 
-      <p className="mt-6 text-sm text-text-secondary">
-        Cancelamento com 30 dias de aviso, sem multa. Projetos com automação exigem
-        plano — sem manutenção, automação quebra e ninguém percebe.
+      <div className="mt-6 rounded-2xl border border-brand-primary/30 bg-brand-primary/10 p-5">
+        <p className="text-sm font-semibold text-text-primary">
+          Pagando o ano de uma vez, você usa {FIDELIDADE.mesesCobertos} meses e paga{" "}
+          {FIDELIDADE.mesesPagos}.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+          São dois meses livres em qualquer plano. Prefiro assim porque me dá
+          previsibilidade para reservar sua manutenção o ano inteiro — e divido essa
+          previsibilidade com você em vez de guardar para mim.
+        </p>
+      </div>
+
+      <p className="mt-4 text-sm text-text-secondary">
+        No mensal, cancelamento com 30 dias de aviso, sem multa. Projetos com automação
+        exigem plano — sem manutenção, automação quebra e ninguém percebe.
       </p>
     </section>
   );

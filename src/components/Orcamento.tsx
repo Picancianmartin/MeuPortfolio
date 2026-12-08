@@ -14,6 +14,7 @@ import { Planos } from "./Planos";
 import { TIMEOUT_ENVIO_MS, WEBHOOK_ORCAMENTO } from "../data/webhooks";
 import { useMeta } from "../hooks/useMeta";
 import { rastrear } from "../lib/rastreio";
+import { origemAtual, origemResumo } from "../lib/origem";
 import {
   ACRESCIMO_URGENCIA,
   MATERIAL,
@@ -320,6 +321,8 @@ export default function Orcamento() {
       objetivo: PASSOS[0].opcoes.find((o) => o.id === respostas.objetivo)?.label ?? "",
       atualizacao: respostas.atualizacao ?? "não perguntado",
       origem: "portfolio/orcamento",
+      // De onde a pessoa veio antes de chegar no cotador.
+      ...origemAtual(),
     };
   }
 
@@ -335,7 +338,7 @@ export default function Orcamento() {
         signal: AbortSignal.timeout(TIMEOUT_ENVIO_MS),
       });
       if (!resposta.ok) throw new Error(`webhook respondeu ${resposta.status}`);
-      rastrear("orcamento_enviou", { tipo: resultado.tipo.nome });
+      rastrear("orcamento_enviou", { tipo: resultado.tipo.nome, origem: origemResumo() });
       setEnviado(true);
     } catch (falha) {
       // Sem isto, o motivo real (fora do ar, CORS, tempo esgotado) desaparece e
