@@ -42,10 +42,15 @@ export function Hero() {
       id="home"
       className="min-h-[100svh] bg-surface-primary flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-16 pb-28 md:pb-0"
     >
-      <div className="max-w-7xl mx-auto mt-10 lg:mt-0 w-full">
+      <div className="max-w-7xl mx-auto w-full">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Text Content */}
-          <div className="text-center lg:text-left space-y-5">
+          <div className="text-center lg:text-left space-y-4 lg:space-y-5">
+            {/* No computador o nome fica na coluna ao lado. */}
+            <div className="flex justify-center pt-3 lg:hidden">
+              <NomeCifrado tamanho="text-2xl sm:text-4xl" />
+            </div>
+
             <motion.div
               custom={0}
               variants={fadeUpVariants}
@@ -190,7 +195,7 @@ export function Hero() {
                 }}
                 whileHover={{ scale: 1.03 }}
               >
-                <NomeCifrado />
+                <NomeCifrado tamanho="text-6xl xl:text-7xl" />
               </motion.div>
             </div>
           </div>
