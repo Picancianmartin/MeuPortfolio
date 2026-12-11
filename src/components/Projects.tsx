@@ -1,9 +1,12 @@
-import coachHome from "../assets/coach-home.png";
-import coachCatalogo from "../assets/coach-catalogo.png";
-import coachAdmin from "../assets/coach-admin.png";
+import coachHome from "../assets/coach-home.webp";
+import coachCatalogo from "../assets/coach-catalogo.webp";
+import coachColecoes from "../assets/coach-colecoes.webp";
 import cantinHome from "../assets/cantin-home.webp";
 import cantinCatalogo from "../assets/cantin-catalogo.webp";
 import cantinProduto from "../assets/cantin-produto.webp";
+import mediakitTopo from "../assets/mediakit-topo.webp";
+import mediakitDados from "../assets/mediakit-dados.webp";
+import mediakitPublico from "../assets/mediakit-publico.webp";
 
 import medflowCapa from "../assets/medflow-capa.webp";
 import placeholderImage from "../assets/placeholder.jpg";
@@ -134,24 +137,24 @@ const projects: ProjectCaseStudy[] = [
     problem:
       "As vendas eram feitas manualmente (WhatsApp e planilhas), gerando desorganização nos pedidos, retrabalho e falta de controle do estoque.",
     solution:
-      "E-commerce web full-stack com catálogo em tempo real, checkout automatizado via PIX e um painel administrativo para gestão de produtos e vendas.",
+      "Loja virtual full-stack com catálogo por coleção, carrinho com Pix copia e cola e comprovante pelo WhatsApp, conta do cliente para acompanhar pedidos e um painel administrativo para gestão de produtos e vendas.",
     technologies: "React, Vite, Tailwind CSS, Supabase (Auth/Storage/DB).",
     features:
-      "Catálogo inteligente com validação de estoque em tempo real; Carrinho com fluxo automatizado de PIX; Painel administrativo com CRUD; Dashboard analítico com exportação (ExcelJS).",
+      "Catálogo por coleção, com pronta entrega e sob encomenda conforme o estoque; Carrinho com Pix copia e cola gerado na hora; Conta do cliente com acompanhamento dos pedidos; Painel administrativo com categorias livres e CRUD de produtos; Dashboard analítico com exportação (ExcelJS).",
     impact:
-      "Automatizou o processo de vendas da loja, eliminando o trabalho manual e centralizando o controle de estoque e pagamentos.",
+      "Tirou as vendas das conversas soltas e das planilhas: pedidos e estoque ficam registrados em um só lugar, e o cliente acompanha o andamento pela própria conta.",
     links: {
       code: "https://github.com/Picancianmartin/UniformesCoachSite.git",
       demo: "https://www.ctcoachdavidsousa.com.br",
     },
     images: {
       main: {
-        label: "Coach David Sousa | Loja Oficial (Início)",
+        label: "Loja Oficial (Início)",
         src: coachHome,
       },
       thumbnails: [
         { label: "Catálogo de Produtos (Vitrine)", src: coachCatalogo },
-        { label: "Painel Administrativo (Backoffice)", src: coachAdmin },
+        { label: "Coleções por Equipe", src: coachColecoes },
       ],
     },
   },
@@ -178,6 +181,32 @@ const projects: ProjectCaseStudy[] = [
       thumbnails: [
         { label: "Catálogo de Produtos", src: cantinCatalogo },
         { label: "Página de Produto com Preço por Quantidade", src: cantinProduto },
+      ],
+    },
+  },
+  {
+    id: "mediakit",
+    type: "web",
+    title: "Media Kit para Atletas",
+    subtitle: "Página de Patrocínio com Números do Instagram ao Vivo",
+    problem:
+      "Atleta que busca patrocínio precisa mostrar alcance e engajamento, mas o media kit em PDF ou slide nasce desatualizado e é remontado à mão a cada proposta.",
+    solution:
+      "Página única em que os números são lidos do Instagram a cada visita, por um fluxo no n8n com cache de cinco minutos. O rodapé mostra a data e a hora da leitura. Se a leitura falhar, a página usa uma reserva e avisa que ela é antiga. Cada cliente ganha o próprio endereço e a própria prévia de link no WhatsApp.",
+    technologies:
+      "HTML, CSS e JavaScript puro, API do Instagram, n8n, Notion e Vercel.",
+    features:
+      "Taxa de engajamento calculada com a conta à vista; Gráfico de alcance por dia e perfil do público por cidade, idade e gênero; Reserva sempre identificada quando a leitura ao vivo falha; Histórico diário gravado no Notion e alerta no WhatsApp antes do token vencer; Subdomínio e prévia de link por cliente; Formulário de briefing para reunir o material do cliente.",
+    impact:
+      "Nenhum número é digitado à mão: cada visita mostra o dado do dia, com a data da leitura à vista, e o atleta manda um único link para qualquer patrocinador.",
+    links: {
+      demo: "https://mediakit.pro.br",
+    },
+    images: {
+      main: { label: "Topo da Página com Engajamento do Mês", src: mediakitTopo },
+      thumbnails: [
+        { label: "Números da Conta e da Janela de 30 Dias", src: mediakitDados },
+        { label: "Perfil dos Seguidores", src: mediakitPublico },
       ],
     },
   },

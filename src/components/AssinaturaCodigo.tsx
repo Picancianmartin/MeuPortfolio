@@ -112,7 +112,15 @@ export function AssinaturaRodape({ href }: { href: string }) {
 }
 
 /** Versão grande da hero: os símbolos se transformam no nome em ciclo. */
-export function NomeCifrado({ tamanho }: { tamanho: string }) {
+export function NomeCifrado({
+  tamanho,
+  corTag = "text-accent-cta",
+  corLetra = "text-text-primary",
+}: {
+  tamanho: string;
+  corTag?: string;
+  corLetra?: string;
+}) {
   const [ref, naTela] = useNaTela<HTMLDivElement>();
   const [aberto, setAberto] = useState(false);
   const letras = useNomeCifrado(aberto, naTela);
@@ -134,15 +142,15 @@ export function NomeCifrado({ tamanho }: { tamanho: string }) {
       ref={ref}
       role="img"
       aria-label="Pietra Martin"
-      className={`font-mono font-bold ${tamanho} text-left leading-tight whitespace-pre select-none text-accent-cta`}
+      className={`font-mono font-bold ${tamanho} text-left leading-tight whitespace-pre select-none ${corTag}`}
     >
       <div aria-hidden="true">
         &lt;
-        <Letras letras={letras.slice(0, primeiro.length)} corLetra="text-text-primary" />
+        <Letras letras={letras.slice(0, primeiro.length)} corLetra={corLetra} />
       </div>
       <div aria-hidden="true">
         {" "}
-        <Letras letras={letras.slice(primeiro.length + 1)} corLetra="text-text-primary" />
+        <Letras letras={letras.slice(primeiro.length + 1)} corLetra={corLetra} />
         /&gt;
       </div>
     </div>
